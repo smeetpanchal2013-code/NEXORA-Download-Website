@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <meta name="description" content="Download NEXORA for Android. Find your communities, chat with friends, and make your space your own.">
+  <meta property="og:title" content="NEXORA — Your space. Your people.">
+  <meta property="og:description" content="Get NEXORA for Android and join the community.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/nexora-full.webp">
+  <link rel="icon" type="image/webp" href="assets/nexora-icon.webp">
+  <title>NEXORA — Download for Android</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100d1b;
+      --panel: rgba(28, 23, 44, .82);
+      --panel-solid: #1c172c;
+      --line: rgba(196, 174, 255, .16);
+      --text: #f7f3ff;
+      --muted: #b6aec9;
+      --purple: #b69aff;
+      --purple-2: #805ce7;
+      --mint: #8de4c1;
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+      background-image: radial-gradient(ellipse at 50% -18%, rgba(125, 86, 220, .30), transparent 48%),
+                        radial-gradient(ellipse at 100% 48%, rgba(69, 47, 119, .17), transparent 36%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { height: 82px; display: flex; align-items: center; border-bottom: 1px solid rgba(196,174,255,.09); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 900; letter-spacing: .16em; }
+    .brand img { width: 43px; height: 43px; object-fit: cover; border-radius: 13px; }
+    .brand span { font-size: 17px; }
+    .navlinks { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: 13px; }
+    .navlinks a { text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+    .nav-cta { border: 1px solid var(--line); padding: 10px 15px; border-radius: 999px; color: var(--text) !important; }
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 46px; padding: 74px 0 66px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: rgba(30,24,47,.7); color: #d9ccff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px rgba(141,228,193,.8); }
+    h1 { margin: 21px 0 16px; font-size: clamp(44px, 6.4vw, 74px); line-height: .99; letter-spacing: -.055em; }
+    h1 .accent { color: var(--purple); }
+    .lead { max-width: 520px; color: var(--muted); font-size: clamp(16px, 2vw, 18px); line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 27px 0 18px; }
+    .btn { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border-radius: 14px; text-decoration: none; font-weight: 800; transition: transform .18s ease, filter .18s ease, border-color .18s ease; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-primary { color: #160f27; background: linear-gradient(135deg, #d5c5ff, #a98af7 58%, #8b6be7); box-shadow: 0 12px 34px rgba(128,92,231,.25); }
+    .btn-secondary { border: 1px solid var(--line); background: rgba(32,26,49,.55); color: var(--text); }
+    .fine { color: #8f87a4; font-size: 12px; line-height: 1.6; }
+    .hero-art { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .orb { position: absolute; width: min(390px, 92%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, rgba(142,106,233,.28), rgba(83,57,142,.15) 52%, transparent 70%); filter: blur(8px); }
+    .logo-card { width: min(410px, 100%); padding: 18px; position: relative; border: 1px solid rgba(198,177,255,.20); border-radius: 32px; background: linear-gradient(150deg, rgba(45,35,68,.88), rgba(21,17,33,.94)); box-shadow: 0 30px 90px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.06); transform: rotate(2deg); }
+    .logo-card img { display: block; width: 100%; border-radius: 22px; }
+    .float-tag { position: absolute; border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; background: rgba(28,23,44,.94); box-shadow: 0 14px 40px rgba(0,0,0,.23); color: #e8dfff; font-size: 12px; font-weight: 750; }
+    .float-one { left: -8px; top: 48px; transform: rotate(-5deg); }
+    .float-two { right: -7px; bottom: 49px; transform: rotate(4deg); }
+    .section { padding: 42px 0 58px; }
+    .section-head { max-width: 650px; margin-bottom: 24px; }
+    .kicker { color: var(--purple); font-size: 11px; text-transform: uppercase; letter-spacing: .18em; font-weight: 900; }
+    h2 { font-size: clamp(27px, 4vw, 39px); line-height: 1.12; letter-spacing: -.035em; margin: 9px 0 10px; }
+    .section-desc { color: var(--muted); line-height: 1.65; margin: 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); min-height: 156px; }
+    .feature-icon { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: rgba(169,138,247,.14); color: #d5c5ff; margin-bottom: 16px; }
+    .feature-icon svg { width: 20px; height: 20px; }
+    .feature h3 { margin: 0 0 7px; font-size: 15px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .download-panel { margin: 25px 0 64px; border: 1px solid rgba(190,166,255,.23); border-radius: 26px; padding: 30px; background: linear-gradient(125deg, rgba(73,52,117,.40), rgba(29,23,45,.88) 55%); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+    .download-panel h2 { margin-top: 0; }
+    .download-panel p { color: var(--muted); margin: 0; line-height: 1.6; }
+    .version-line { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .chip { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: #d5cbea; font-size: 11px; }
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    details { border: 1px solid var(--line); border-radius: 16px; padding: 17px 18px; background: rgba(28,23,44,.64); }
+    summary { cursor: pointer; font-size: 14px; font-weight: 750; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    footer { margin-top: 30px; padding: 27px 0 38px; border-top: 1px solid rgba(196,174,255,.10); color: #938ba8; font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 9px; color: #ddd4ef; font-weight: 850; letter-spacing: .12em; }
+    .footer-brand img { width: 27px; height: 27px; border-radius: 8px; }
+    .footer-links { display: flex; gap: 17px; }
+    .footer-links a { color: #b6aec9; text-decoration: none; }
+    .footer-links a:hover { color: white; }
+    .notice { margin-top: 13px; color: #827a96; line-height: 1.6; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 30px, 560px); }
+      header { height: 70px; }
+      .navlinks a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 12px; padding: 48px 0 30px; }
+      .hero-art { min-height: 300px; }
+      .logo-card { width: min(330px, 82%); }
+      .float-one { left: 0; top: 24px; }
+      .float-two { right: 0; bottom: 22px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .download-panel { grid-template-columns: 1fr; padding: 23px; }
+      .download-panel .btn { width: 100%; }
+      .faq { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      h1 { font-size: 48px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="NEXORA home">
+        <img src="assets/nexora-icon.webp" alt="NEXORA mascot">
+        <span>NEXORA</span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#install">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><i aria-hidden="true"></i> NEXORA FOR ANDROID</div>
+        <h1 id="hero-title">Your space.<br><span class="accent">Your people.</span></h1>
+        <p class="lead">Find your people, join communities, and keep your conversations together. Get NEXORA on your Android device.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/smeetpanchal2013-code/NEXORA-Android/releases/latest/download/NEXORA-signed.apk" id="heroDownload">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download for Android
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/smeetpanchal2013-code/NEXORA-Android/releases/latest" target="_blank" rel="noopener">View releases ↗</a>
+        </div>
+        <p class="fine">Android APK · Version 1.0.0 · Free to download</p>
+      </div>
+      <div class="hero-art" aria-label="NEXORA mascot artwork">
+        <div class="orb"></div>
+        <div class="logo-card"><img src="assets/nexora-full.webp" alt="NEXORA mascot and wordmark"></div>
+        <div class="float-tag float-one">✦ Find your community</div>
+        <div class="float-tag float-two">♛ Make it yours</div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <div class="kicker">Made for your communities</div>
+        <h2 id="features-title">A place to hang out and stay connected.</h2>
+        <p class="section-desc">NEXORA brings community spaces and everyday conversations into one place, with room to make your profile feel like yours.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5h-6l-4.5 4v-4h-.5A2.5 2.5 0 0 1 4 12.5v-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <h3>Chat and connect</h3><p>Keep up with friends and join conversations in your communities.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5 12 3l8 3.5v5c0 4.3-3.2 7.5-8 9.5-4.8-2-8-5.2-8-9.5v-5Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3>Community spaces</h3><p>Organize servers, channels, and the people who make them active.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.5-3 2.3-4.5 5.5-4.5s5 1.5 5.5 4.5M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.1.5 3.2 1.9 3.5 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3>Friends and DMs</h3><p>Find friends and continue one-to-one conversations.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m12 6.5 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5 1.5-4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+          <h3>Your own identity</h3><p>Set up your profile and show your style across NEXORA.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3.5h8M8 20.5h8M5 7.5h14v9H5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Roles and tools</h3><p>Give communities structure with roles, channels, and moderation tools.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3>Emoji and expression</h3><p>Bring extra personality to chats with emoji and reactions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="download-panel" id="install" aria-labelledby="download-title">
+      <div>
+        <div class="kicker">Ready when you are</div>
+        <h2 id="download-title">Take NEXORA with you.</h2>
+        <p>Download the Android APK from the NEXORA GitHub release page. Always install the signed release published by the NEXORA project.</p>
+        <div class="version-line"><span class="chip">Android APK</span><span class="chip">Version 1.0.0</span><span class="chip">Free download</span></div>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/smeetpanchal2013-code/NEXORA-Android/releases/latest/download/NEXORA-signed.apk" id="mainDownload">↓ &nbsp; Download APK</a>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div class="kicker">Need a hand?</div>
+        <h2 id="faq-title">Download help.</h2>
+        <p class="section-desc">A few quick answers for installing NEXORA on Android.</p>
+      </div>
+      <div class="faq">
+        <details><summary>How do I install the APK?</summary><p>Download the APK, open it from your browser's downloads or your Files app, and follow Android's installation prompts. Android may ask you to allow installs from that source. Only allow this for a release you intentionally downloaded from the official NEXORA page.</p></details>
+        <details><summary>Why does Android show a warning?</summary><p>Android may show a standard warning when an app is installed outside Google Play. Check that the file came from the NEXORA release link before continuing. Never install an APK from an unknown mirror.</p></details>
+        <details><summary>Is NEXORA free to download?</summary><p>Yes. Downloading and installing the Android app is free. Optional NEXORA features or subscriptions, if offered in the app, are separate.</p></details>
+        <details><summary>Where can I see updates?</summary><p>Use the “View releases” link near the top of this page to see published versions and their release notes.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand"><img src="assets/nexora-icon.webp" alt=""> NEXORA</div>
+        <div class="footer-links"><a href="https://github.com/smeetpanchal2013-code/NEXORA-Android/releases/latest" target="_blank" rel="noopener">Releases</a><a href="https://github.com/smeetpanchal2013-code/NEXORA-Android" target="_blank" rel="noopener">GitHub project</a></div>
+      </div>
+      <p class="notice">NEXORA is an independent community platform. Android and Google Play are trademarks of Google LLC. This website distributes the NEXORA APK through the project's GitHub Releases.</p>
+      <!-- Future ad placement: add an approved publisher's ad code here, away from download controls. -->
+    </div>
+  </footer>
+</body>
+</html>
